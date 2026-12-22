@@ -70,7 +70,6 @@ const char* WIFI_SSID = "YOUR_WIFI_NAME";
 const char* WIFI_PASS = "YOUR_WIFI_PASSWORD";
 ```
 
-The ESP32 only works on **2.4 GHz** networks. Do not commit your real password to Git (see [Keeping Wi-Fi details private](#keeping-wi-fi-details-private)).
 
 ## Upload and run
 
@@ -147,23 +146,6 @@ The IP is highlighted for the first 5 seconds after Wi-Fi connects.
 | Upload fails | Hold **BOOT** while uploading, and check the port and cable |
 | Physical LED does not light | GPIO2 may not drive an LED on your board. Change `LED_PIN` or set it to `-1` |
 
-## Repository structure
-
-```
-smart-motion-bulb/
-├── SmartMotionBulb/
-│   └── SmartMotionBulb.ino
-├── docs/
-│   ├── wiring_ldr.png
-│   ├── wiring_ldr.svg
-│   └── web_ui.png            (add a screenshot of the web page)
-├── README.md
-└── .gitignore
-```
-
-## Keeping Wi-Fi details private
-
-The sketch stores the Wi-Fi name and password as plain text. Before pushing to GitHub, move them into a separate file that Git ignores:
 
 1. Create `secrets.h` next to the sketch:
    ```cpp
